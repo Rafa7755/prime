@@ -1,0 +1,465 @@
+/* root: seletor para elementos raiz do documento, usado para definir variaveis CSS Globais */
+
+/*Removendo o css padrão do navegador*/
+
+* {
+    margin: 0;
+    /* remove todas as margens externas*/
+    padding: 0;
+    /*Remover  todos od prrenchimentos internos*/
+    box-sizing: border-box;
+    /* Inclui padding e border na largura/altura total do elemento*/
+}
+
+html {
+    scroll-behavior: smooth;
+    /*Define a rolagem suave para âncoras*/
+}
+
+body {
+    font-family: 'orbitron', sans-serif;
+    /*Define a familia da font como primaria*/
+    background: linear-gradient(to right,#0077ff,#0f111a,#1b2b85);
+    /* Definindo a cor do texto usando varivel*/
+    line-height: 1.6;
+    /*Define altura da linha para melhor legibilidade*/
+    overflow-x: hidden;
+    /*Esconde  overflow (barra horizontal)*/
+
+}
+
+/* Classe para o conteiner centralizado*/
+.container {
+    max-width: 1200px;
+    /*Define largura maxima do container*/
+    margin: 0 auto;
+    /*centraliza o container horizontalmente */
+    padding: 0 20px;
+    /*Adicionar preenchimento lateral*/
+}
+
+/*Navbar
+ Classe para barra de navegação
+*/
+.navbar {
+    height: 80px;
+    /*Define Altura fixa da navbar*/
+    display: flex;
+    /* usa flexbox para o layout*/
+    align-items: center;
+    /*Alinha os itens verticalmente ao centro*/
+    background-color: #0f111a;
+    /*Cor de fundo semi- transparente escuro*/
+    position: sticky;
+    /*Fixar o navbar no topo durante a rolagem*/
+    top: 0;
+    /*Posiciona o topo do viewport*/
+    z-index: 1000;
+    /*Garante que o navbar fique acima dos outros elementos */
+    border-bottom: 1px solid #ebedf3;
+}
+
+/*flex-nav 
+    Classe para o layout flexivel da navegação
+*/
+.flex-nav {
+    display: flex;
+    /*Flexbox para alinhamento*/
+    justify-content: space-between;
+    /* justificar o espaço entre os elementos (itens) igualmente*/
+    align-items: center;
+    /*Alinhas os itens vericallmente ao centro*/
+    width: 100%;
+    /*largura total*/
+}
+
+/*Logo*/
+.logo {
+    font-size: 1.5rem;
+    /*tamanhoo de font maior*/
+    font-weight: 700;
+    /*Peso da fonte*/
+    letter-spacing: -1px;
+    /*Espaçamento entre as letras fica reduzido*/
+}
+
+/*Logo span  estiliza a parte do logo colorida*/
+.logo span {
+    color:#0077ff;
+    /* Cor do texto usando variavel*/
+}
+p{
+    color:#fff;
+    display:inline-block;
+}
+
+/*Lista de menu de navegação*/
+.nav-menu ul {
+    display: flex;
+    /*layout flexível horizontal*/
+    list-style: none;
+    /* Remover os marcadores da lista*/
+}
+
+/*Links do menu*/
+.nav-menu ul li a {
+    color: var(--text-dim);
+    /*Cor do texto usando variavel*/
+    text-decoration: none;
+    /* Remove o Sublinhado*/
+    margin: 0 15px;
+    /* Espaçamento apenas nas laterais*/
+    font-size: 0.9rem;
+    /*fonte  no tamanho menor*/
+    transition: var(--transition);
+    /*transição suave*/
+}
+
+/*Estado de hover dos links*/
+.nav-menu ul li a:hover {
+    color: var(--segundary--neon);
+    /*Cor do texto usando variavel*/
+}
+
+.btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    display: inline-block;
+    
+}
+
+.btn-neon {
+    background: linear-gradient(135deg, var(--primary-neon), #2f5ef7);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(11, 94, 202, 0.795);
+
+}
+
+.btn-neon:hover {
+    transform: translateY(2px);
+    box-shadow: 0 6px 20px rebeccapurple;
+}
+
+.btn-outline {
+    border: 1px solid var(--primary-neon);
+
+    color: #fff;
+}
+
+.btn-outline:hover {
+    background: rgba(rgba(0, 89, 255, 0.836));
+
+}
+
+.hero {
+    padding: 100px 0;
+    min-height: calc(100vh - 80px);
+    display: inline-block;
+    align-items: center;
+
+}
+
+.grid-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.text-gradiente {
+    background: linear-gradient(to right, var(--primary-neon), var(--bg--card));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1. 1rem;
+    margin-bottom: 30px;
+    min-width: 500px;
+}
+
+.card-mockup {
+    border-radius: 20px;
+    position: relative;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.card-mockup {
+    border-radius: 20px;
+    position: relative;
+}
+
+.card-mockup img {
+    width: 100%;
+}
+
+.features {
+    padding: 80px;
+    background: #0f111a;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2rem;
+
+}
+
+.text {
+    margin: 60px 0;
+}
+
+.grid-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.features-card {
+    background: var(--bg--card);
+    padding: 40px 30px;
+    border-radius: 15px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.features-card:hover {
+    border-color: var(--primary-neon);
+    transform: translateY(-10px);
+}
+
+.features-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+
+}
+
+.plan {
+    padding: 80px 0;
+    background: var(--bg--dark);
+}
+
+.grid-plan {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.plan-card {
+    background: var(--bg--card);
+    padding: 40px 30px;
+    border-radius: 15px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+}
+
+.plan-card:hover {
+    background-color: var(--primary-neon);
+    transform: translateY(-10px);
+}
+
+.plan-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+
+
+}
+
+.plan-list {
+    padding: 30px 0;
+    width: 100%;
+}
+
+.plan-card ul {
+    padding: 20px;
+}
+
+.plan-card li {
+    list-style-image: url(/assets/img/Vector\ \(1\).png);
+
+}
+
+.price {
+    font-size: 30px;
+    padding: 30px 0;
+}
+
+.pprice span {
+    font-size: 20px;
+}
+
+.plan-card hr {
+    width: 100%;
+    margin-top: 33px;
+    border: 1px solid #1a1d2e;
+}
+
+.plan-highlight {
+    background: #0077ff;
+
+}
+
+.btn dark {
+    border: 1px solid #0f111a;
+}
+
+.btn-dark:hover {
+    background: rgba(1, 4, 1, 0.1);
+
+
+}
+
+.blog {
+    padding: 80px 0;
+    background: #0f111a;
+}
+
+.grid-blog {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.blog-card {
+    background: var(--bg--card);
+    padding: 44px 30px;
+    border-radius: 15px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    position: relative;
+    padding-bottom: 90px;
+}
+
+.blog-card:hover {
+    background-color: var(--primary-neon);
+    transform: translateY(-10px);
+}
+
+.blog-card img {
+    width: 100%;
+}
+
+.blog-footer-card {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    text-align: center;
+    width: 100%;
+}
+
+.box-btn-blog {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+}
+
+.contact {
+    padding: 80px 0;
+    background: var(--bg--dark);
+}
+
+.grid-contact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.contact-card {
+    background: var(--bg--card);
+    padding: 40px 38px;
+    border-radius: 15px;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.contact-card:hover {
+    border-color: var(--primary-neon);
+    transform: translateY(-10px);
+}
+
+.contact form {
+    margin-top: 20px;
+}
+
+.contact form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #0f111a;
+    background: var(--bg--dark);
+    color: var(--text-main);
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+.info p {
+    margin-bottom: 10px;
+    color: var(--text-dim);
+}
+
+.footer {
+    background:linear-gradient(to right,#0077ff,#0f111a,#1b2b85);
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid #1a1d2e;
+}
+
+.footer .social-icon {
+    display: inline-block;
+    margin: 0 10px;
+    font-size: 1.5rem;
+    color: var(--text-dim);
+    text-decoration: none;
+
+}
+
+
+
+@media(max-width:992px) {
+    .menu-toggle {
+
+        display: block;
+
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 78px;
+        right: 0;
+        width: 100%;
+        background: rgb(0, 17, 255);
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        gap: 20px;
+        
+    }
+
+    .show {
+        display: block!important;
+    }
+
+}
